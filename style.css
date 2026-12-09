@@ -1,0 +1,194 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background: #000000;
+    color: white;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    width: 2px;
+    height: 2px;
+    background: white;
+    box-shadow:
+        5vw 10vh white,
+        12vw 30vh #aaa,
+        18vw 75vh white,
+        25vw 18vh #777,
+        32vw 55vh white,
+        40vw 8vh #aaa,
+        47vw 82vh white,
+        55vw 25vh #777,
+        62vw 65vh white,
+        70vw 12vh #aaa,
+        78vw 45vh white,
+        86vw 80vh #777,
+        94vw 22vh white,
+        8vw 90vh #777,
+        22vw 42vh white,
+        37vw 30vh #aaa,
+        52vw 92vh white,
+        67vw 38vh #777,
+        83vw 62vh white,
+        91vw 50vh #aaa;
+    opacity: 0.7;
+    z-index: -1;
+}
+
+body::after {
+    width: 1px;
+    height: 1px;
+    box-shadow:
+        3vw 20vh white,
+        15vw 60vh #aaa,
+        28vw 85vh white,
+        35vw 40vh #777,
+        44vw 70vh white,
+        58vw 5vh #aaa,
+        65vw 88vh white,
+        74vw 28vh #777,
+        81vw 72vh white,
+        96vw 35vh #aaa,
+        10vw 50vh white,
+        30vw 10vh #777,
+        50vw 45vh white,
+        73vw 55vh #aaa,
+        88vw 10vh white;
+    opacity: 0.5;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    position: relative;
+    z-index: 1;
+}
+
+.clock-section {
+    text-align: center;
+    padding: 35px 20px;
+    margin-bottom: 25px;
+}
+
+.clock-section h1 {
+    font-size: clamp(55px, 9vw, 100px);
+    letter-spacing: 4px;
+    font-weight: bold;
+}
+
+.clock-section p {
+    margin-top: 12px;
+    font-size: 18px;
+    color: #999;
+}
+
+.timer-section {
+    background: #050505;
+    border: 1px solid #222;
+    border-radius: 18px;
+    padding: 40px 25px;
+    text-align: center;
+}
+
+.timer-section h2 {
+    font-size: 26px;
+    margin-bottom: 25px;
+    color: #ddd;
+}
+
+#timer {
+    font-size: clamp(70px, 12vw, 120px);
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin: 10px 0 35px;
+}
+
+.timer-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+}
+
+button {
+    min-width: 105px;
+    padding: 13px 22px;
+    border: 1px solid #333;
+    border-radius: 9px;
+    background: #111;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #1d1d1d;
+    border-color: #555;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+#startBtn {
+    background: #2f8f5b;
+    border-color: #2f8f5b;
+}
+
+#startBtn:hover {
+    background: #39a96b;
+    border-color: #39a96b;
+}
+
+#pauseBtn {
+    color: #ddd;
+}
+
+
+#resetBtn {
+    color: #aaa;
+}
+
+
+@media (max-width: 600px) {
+    .container {
+        width: 94%;
+    }
+
+    .clock-section {
+        padding: 25px 10px;
+    }
+
+    .clock-section p {
+        font-size: 15px;
+    }
+
+    .timer-section {
+        padding: 30px 15px;
+    }
+
+    .timer-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    button {
+        width: 100%;
+        max-width: 300px;
+    }
+}
